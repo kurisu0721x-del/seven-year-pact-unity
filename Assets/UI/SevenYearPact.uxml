@@ -1,0 +1,62 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="SevenYearPact.uss" />
+    <ui:VisualElement name="appRoot" class="app-root theme-dark glass-balanced preset-regular">
+        <!-- Ambient Background Orbs -->
+        <ui:VisualElement name="ambientBg" class="ambient-bg" picking-mode="Ignore">
+            <ui:VisualElement class="orb orb-1" picking-mode="Ignore" />
+            <ui:VisualElement class="orb orb-2" picking-mode="Ignore" />
+            <ui:VisualElement class="orb orb-3" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Portrait Phone Shell -->
+        <ui:VisualElement name="phoneShell" class="phone-shell">
+            <!-- Top Dynamic Island + Action Buttons -->
+            <ui:VisualElement name="topBar" class="top-bar">
+                <ui:VisualElement class="island-row">
+                    <ui:VisualElement name="dynamicIsland" class="glass dynamic-island">
+                        <ui:Label name="islandTitle" text="2025年03月03日 · W001" class="island-title" />
+                        <ui:Label name="islandStage" text="练习生" class="tag-pill tag-accent" />
+                    </ui:VisualElement>
+                    <ui:Button name="btnSettings" text="⚙️" class="btn btn-icon" />
+                    <ui:Button name="btnTheme" text="☀️" class="btn btn-icon" />
+                    <ui:Button name="btnSave" text="💾" class="btn btn-icon" />
+                </ui:VisualElement>
+                <ui:VisualElement name="vitalsStrip" class="vitals-strip">
+                    <ui:Label name="lblHealth" text="❤️ 健康 92" class="vital-pill" />
+                    <ui:Label name="lblEnergy" text="⚡ 体力 90" class="vital-pill" />
+                    <ui:Label name="lblMood" text="✨ 心情 82" class="vital-pill" />
+                    <ui:Label name="lblEval" text="🏢 评价 65" class="vital-pill" />
+                    <ui:Label name="lblFps" text="60 FPS" class="vital-pill fps-pill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Main Scrollable Viewport -->
+            <ui:ScrollView name="mainScroll" class="main-scroll" mode="Vertical" />
+
+            <!-- Floating 6-Tab Liquid Glass Capsule Dock -->
+            <ui:VisualElement name="bottomDockWrap" class="bottom-dock-wrap">
+                <ui:VisualElement name="bottomDock" class="glass bottom-dock">
+                    <ui:Button name="tabHome" text="🗓️ 行程" class="dock-btn active" />
+                    <ui:Button name="tabSignal" text="💬 讯号" class="dock-btn" />
+                    <ui:Button name="tabSocial" text="🤝 关系" class="dock-btn" />
+                    <ui:Button name="tabCharts" text="🏆 榜单" class="dock-btn" />
+                    <ui:Button name="tabForum" text="🔥 社区" class="dock-btn" />
+                    <ui:Button name="tabProfile" text="✨ 档案" class="dock-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Glass Modal Overlay -->
+            <ui:VisualElement name="modalOverlay" class="modal-overlay hidden">
+                <ui:VisualElement name="modalCard" class="glass modal-card">
+                    <ui:Label name="modalTitle" text="事件弹窗" class="section-title" />
+                    <ui:Label name="modalBody" text="" class="modal-body" />
+                    <ui:VisualElement name="modalCustomHost" class="modal-custom-host" />
+                    <ui:VisualElement name="modalChoices" class="modal-choices" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Non-blocking Toast Banner -->
+            <ui:Label name="toastBanner" text="" class="toast-banner hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

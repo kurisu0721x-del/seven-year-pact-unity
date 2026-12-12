@@ -1,0 +1,207 @@
+/* ==================== Seven Year Pact v3.6 Liquid Glass USS ==================== */
+.app-root {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: #0b1024;
+    color: #f8fafc;
+}
+
+.app-root.theme-light {
+    background-color: #eef3ff;
+    color: #111827;
+}
+
+.ambient-bg {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 999px;
+}
+.orb-1 { width: 320px; height: 320px; left: -80px; top: -60px; background-color: rgba(139, 92, 246, 0.28); }
+.orb-2 { width: 360px; height: 360px; right: -100px; top: 240px; background-color: rgba(244, 114, 182, 0.22); }
+.orb-3 { width: 300px; height: 300px; left: 40px; bottom: -80px; background-color: rgba(56, 189, 248, 0.20); }
+
+.phone-shell {
+    width: 100%;
+    max-width: 460px;
+    height: 100%;
+    flex-direction: column;
+    position: relative;
+    padding: 10px 12px 0 12px;
+}
+
+/* Liquid Glass Surface + 4 Presets + 3 Perf Modes */
+.glass {
+    background-color: rgba(24, 28, 48, 0.62);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.theme-light .glass {
+    background-color: rgba(255, 255, 255, 0.78);
+    border-color: rgba(15, 23, 42, 0.14);
+}
+
+.preset-clear .glass { background-color: rgba(24, 28, 48, 0.42); border-color: rgba(255, 255, 255, 0.34); }
+.preset-tinted .glass { background-color: rgba(20, 22, 36, 0.80); border-color: rgba(255, 255, 255, 0.16); }
+.preset-prism .glass { background-color: rgba(26, 24, 52, 0.56); border-color: rgba(167, 139, 250, 0.55); }
+.glass-smooth .glass { background-color: rgba(22, 26, 40, 0.90); }
+
+.top-bar { flex-shrink: 0; margin-bottom: 6px; }
+.island-row { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.dynamic-island {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin-bottom: 0;
+    margin-right: 6px;
+}
+.island-title { font-size: 13px; -unity-font-style: bold; }
+
+.vitals-strip { flex-direction: row; flex-wrap: wrap; }
+.vital-pill {
+    font-size: 11px;
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    padding: 3px 8px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+}
+.fps-pill { color: #34d399; -unity-font-style: bold; }
+
+.main-scroll {
+    flex-grow: 1;
+    margin-bottom: 72px;
+}
+
+.bottom-dock-wrap {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 10px;
+}
+.bottom-dock {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 0;
+}
+.dock-btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 999px;
+    color: rgba(248, 250, 252, 0.72);
+    font-size: 11px;
+    padding: 8px 2px;
+    -unity-font-style: bold;
+}
+.theme-light .dock-btn { color: #475569; }
+.dock-btn.active {
+    background-color: rgba(244, 114, 182, 0.28);
+    color: #f472b6;
+}
+
+/* Typography & Reusable Controls */
+.section-title { font-size: 15px; -unity-font-style: bold; margin-bottom: 6px; }
+.sub-text { font-size: 12px; color: rgba(248, 250, 252, 0.72); white-space: normal; margin-bottom: 6px; }
+.theme-light .sub-text { color: #475569; }
+
+.tag-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.tag-accent { background-color: rgba(244, 114, 182, 0.25); color: #f472b6; -unity-font-style: bold; }
+
+.btn {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    color: #f8fafc;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding: 8px 12px;
+    margin: 3px;
+}
+.theme-light .btn { background-color: rgba(15, 23, 42, 0.08); color: #0f172a; border-color: rgba(15, 23, 42, 0.15); }
+.btn-primary { background-color: #ec4899; border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+.btn-icon { width: 36px; height: 36px; border-radius: 999px; padding: 0; margin: 0 0 0 4px; }
+.btn-row { flex-direction: row; flex-wrap: wrap; }
+
+/* 4-Tier Fan Ecosystem Bar */
+.eco-bar { flex-direction: row; height: 10px; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+.eco-core { background-color: #ec4899; }
+.eco-fansite { background-color: #8b5cf6; }
+.eco-casual { background-color: #0ea5e9; }
+.eco-anti { background-color: #e11d48; }
+
+/* Stage Rhythm Mini-Game Track */
+.rhythm-track {
+    height: 48px;
+    border-radius: 14px;
+    background-color: rgba(10, 12, 24, 0.85);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 8px 0;
+    position: relative;
+    overflow: hidden;
+}
+.rhythm-zone {
+    position: absolute;
+    top: 0; bottom: 0; left: 68%; width: 18%;
+    background-color: rgba(244, 114, 182, 0.28);
+    border-left-width: 2px; border-right-width: 2px;
+    border-color: #f472b6;
+}
+.rhythm-note {
+    position: absolute;
+    top: 7px; width: 32px; height: 32px;
+    border-radius: 999px;
+    background-color: #f472b6;
+    color: #111827;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+/* Modal & Toast */
+.modal-overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(5, 8, 18, 0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.modal-card { width: 100%; max-height: 82%; padding: 16px; }
+.modal-body { font-size: 13px; white-space: normal; margin-bottom: 10px; }
+.modal-choices { flex-direction: column; }
+
+.toast-banner {
+    position: absolute;
+    top: 72px; left: 20px; right: 20px;
+    background-color: rgba(15, 23, 42, 0.92);
+    border-width: 1px; border-color: #f472b6;
+    border-radius: 16px;
+    padding: 9px 14px;
+    font-size: 12px;
+    color: #ffffff;
+    -unity-text-align: middle-center;
+}
+.hidden { display: none; }
