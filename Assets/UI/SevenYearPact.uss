@@ -7,7 +7,7 @@
     justify-content: center;
     background-color: #0b1024;
     color: #f8fafc;
-    -unity-font: url("Fonts/NotoSansSC-subset.otf");
+    -unity-font: url("Fonts/NotoSansSC.ttf");
 }
 
 .app-root.theme-light {
@@ -206,3 +206,5 @@
     -unity-text-align: middle-center;
 }
 .hidden { display: none; }
+
+Label, Button, TextField { -unity-font: url("Fonts/NotoSansSC.ttf"); }
