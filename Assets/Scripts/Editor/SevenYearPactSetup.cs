@@ -37,7 +37,7 @@ namespace SevenYearPact.EditorTools
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/SevenYearPact.uxml");
             if (uxml == null)
             {
-                Debug.Log("缺少 UXML", "未找到 Assets/UI/SevenYearPact.uxml，请确认已将 Assets 文件夹完整导入。", "好");
+                Debug.Log("缺少 UXML" + " " + "未找到 Assets/UI/SevenYearPact.uxml，请确认已将 Assets 文件夹完整导入。");
                 return;
             }
 
@@ -57,7 +57,7 @@ namespace SevenYearPact.EditorTools
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EnsureSceneInBuildSettings(MainScenePath);
-            Debug.Log("搭建完成 ✨", "已创建主场景并自动加入 Build Settings（Scenes In Build）！现在可直接 Play 或执行安卓打包。", "太棒了");
+            Debug.Log("搭建完成 ✨" + " " + "已创建主场景并自动加入 Build Settings（Scenes In Build）！现在可直接 Play 或执行安卓打包。");
         }
 
         [MenuItem("SevenYearPact/2. 配置安卓 120Hz 竖屏打包参数")]
@@ -89,8 +89,8 @@ namespace SevenYearPact.EditorTools
             EnsureSceneInBuildSettings(MainScenePath);
             AssetDatabase.SaveAssets();
 
-            Debug.Log("安卓高刷配置完成 🚀",
-                "已配置：\n• 包名 com.kurisu.sevenyearpact\n• ARM64 + IL2CPP + API 24+\n• Swappy Optimized Frame Pacing + VSync=0\n• 全面屏安全区渲染（SafeArea 自适应）", "好");
+            Debug.Log("安卓高刷配置完成 🚀 " +
+                "已配置：\n• 包名 com.kurisu.sevenyearpact\n• ARM64 + IL2CPP + API 24+\n• Swappy Optimized Frame Pacing + VSync=0\n• 全面屏安全区渲染（SafeArea 自适应）");
         }
 
         [MenuItem("SevenYearPact/3. 安卓打包前自检报告")]
@@ -124,7 +124,7 @@ namespace SevenYearPact.EditorTools
             sb.AppendLine("ℹ️ 提示：若使用 LiquidGlassUI 折射材质，请确认 URP Asset 已勾选 Opaque Texture。");
 
             Debug.Log("[SevenYearPact Android 自检]\n" + sb);
-            Debug.Log(hasError ? "安卓打包自检发现阻塞项 ⚠️" : "安卓打包自检通过 ✅", sb.ToString(), "知道了");
+            Debug.Log(hasError ? "安卓打包自检发现阻塞项 ⚠️" : "安卓打包自检通过 ✅" + " " + sb.ToString());
         }
 
         [MenuItem("SevenYearPact/4. 一键构建 Android APK (ARM64/IL2CPP)")]
@@ -132,7 +132,7 @@ namespace SevenYearPact.EditorTools
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
             {
-                Debug.Log("缺少 Android 模块", "当前 Unity 编辑器未安装 Android Build Support，请先在 Unity Hub 勾选安装 Android Build Support（含 OpenJDK、SDK & NDK Tools）。", "好");
+                Debug.Log("缺少 Android 模块" + " " + "当前 Unity 编辑器未安装 Android Build Support，请先在 Unity Hub 勾选安装 Android Build Support（含 OpenJDK、SDK & NDK Tools）。");
                 return;
             }
 
@@ -147,7 +147,7 @@ namespace SevenYearPact.EditorTools
                 bool switched = EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
                 if (!switched)
                 {
-                    Debug.Log("切换平台失败", "未能切换到 Android 平台，请检查 Console 日志。", "好");
+                    Debug.Log("切换平台失败" + " " + "未能切换到 Android 平台，请检查 Console 日志。");
                     return;
                 }
             }
@@ -172,14 +172,14 @@ namespace SevenYearPact.EditorTools
                 double mb = summary.totalSize / (1024.0 * 1024.0);
                 string msg = $"APK 构建成功！\n路径：{apkPath}\n体积：{mb:F2} MB\n耗时：{summary.totalTime.TotalSeconds:F1} 秒";
                 Debug.Log("[SevenYearPact] " + msg);
-                Debug.Log("安卓 APK 打包成功 🎉", msg, "打开目录");
+                Debug.Log("安卓 APK 打包成功 🎉" + " " + msg);
                 EditorUtility.RevealInFinder(apkPath);
             }
             else
             {
                 string msg = $"APK 构建未成功（结果：{summary.result}，错误数：{summary.totalErrors}）。请查看 Console 日志定位具体原因。";
                 Debug.LogError("[SevenYearPact] " + msg);
-                Debug.Log("安卓 APK 打包失败 ❌", msg, "去查看 Console");
+                Debug.Log("安卓 APK 打包失败 ❌" + " " + msg);
             }
         }
 
