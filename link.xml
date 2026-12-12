@@ -1,0 +1,5 @@
+<linker>
+  <!-- Preserve JSON-serialized models against Android IL2CPP Managed Code Stripping -->
+  <assembly fullname="Assembly-CSharp" preserve="all" />
+  <assembly fullname="UnityEngine.JSONSerializeModule" preserve="all" />
+</linker>
